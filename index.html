@@ -16,39 +16,24 @@
   --white:  #FFFFFF;
   --muted:  rgba(255,255,255,0.42);
   --dim:    rgba(255,255,255,0.14);
+
+  --h-header:  44px;
+  --h-footer:  80px;
 }
 * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
-html, body {
-  width:100%; height:100%;
-  overflow:hidden;
-  background:var(--navy);
-  font-family:'DM Sans',sans-serif;
-  color:var(--white);
-}
+html, body { width:100%; height:100%; overflow:hidden; background:var(--navy); font-family:'DM Sans',sans-serif; color:var(--white); }
 
 /* ── DAY PICKER ── */
 #day-picker {
-  position:fixed; inset:0;
-  display:flex; flex-direction:column;
-  align-items:center; justify-content:center;
-  gap:28px; z-index:10;
+  position:fixed; inset:0; z-index:10;
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:28px;
   background:var(--navy);
 }
-.picker-logo {
-  background:var(--orange); color:#fff;
-  font-size:12px; font-weight:600; letter-spacing:2px;
-  padding:6px 14px; border-radius:5px;
-}
+.picker-logo { background:var(--orange); color:#fff; font-size:12px; font-weight:600; letter-spacing:2px; padding:6px 14px; border-radius:5px; }
 .picker-subtitle { font-size:14px; color:var(--muted); }
 .picker-subtitle strong { color:#fff; font-weight:600; }
 .day-cards { display:flex; gap:14px; flex-wrap:wrap; justify-content:center; }
-.day-card {
-  background:rgba(255,255,255,0.05);
-  border:1px solid rgba(255,255,255,0.14);
-  border-radius:14px; padding:26px 30px;
-  cursor:pointer; text-align:center; min-width:190px;
-  transition:background 0.15s, transform 0.1s;
-}
+.day-card { background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.14); border-radius:14px; padding:26px 30px; cursor:pointer; text-align:center; min-width:190px; transition:background 0.15s, transform 0.1s; }
 .day-card:active { transform:scale(0.97); }
 .dc-date { font-family:'Bebas Neue',sans-serif; font-size:52px; line-height:1; letter-spacing:2px; }
 .dc-weekday { font-size:10px; font-weight:600; letter-spacing:2px; text-transform:uppercase; color:var(--muted); margin:4px 0 10px; }
@@ -62,46 +47,39 @@ html, body {
 #timer-app { display:none; position:fixed; inset:0; flex-direction:column; }
 #timer-app.visible { display:flex; }
 
-/* HEADER — fixed 44px */
+/* HEADER */
 header {
-  flex:0 0 44px;
-  background:rgba(0,0,0,0.3);
+  position:fixed; top:0; left:0; right:0;
+  height:var(--h-header);
+  background:rgba(2,2,60,0.98);
   border-bottom:1px solid var(--dim);
-  display:flex; align-items:center;
-  padding:0 14px; gap:10px;
-  z-index:2;
+  display:flex; align-items:center; padding:0 14px; gap:10px;
+  z-index:4;
 }
-.logo {
-  background:var(--orange); color:#fff;
-  font-size:10px; font-weight:600; letter-spacing:2px;
-  padding:4px 9px; border-radius:4px; flex-shrink:0;
-}
+.logo { background:var(--orange); color:#fff; font-size:10px; font-weight:600; letter-spacing:2px; padding:4px 9px; border-radius:4px; flex-shrink:0; }
 .header-title { font-size:11px; color:rgba(255,255,255,0.6); flex:1; overflow:hidden; white-space:nowrap; text-overflow:ellipsis; }
 .header-title strong { font-weight:600; color:#fff; }
 .header-right { display:flex; gap:7px; align-items:center; flex-shrink:0; }
 .header-date { font-size:11px; color:var(--muted); border:1px solid var(--dim); border-radius:4px; padding:3px 8px; }
-.btn-change-day {
-  font-family:'DM Sans',sans-serif; font-size:11px; font-weight:500;
-  background:transparent; color:var(--sky);
-  border:1px solid rgba(0,180,216,0.3); border-radius:4px; padding:3px 9px; cursor:pointer;
-}
+.btn-change-day { font-family:'DM Sans',sans-serif; font-size:11px; font-weight:500; background:transparent; color:var(--sky); border:1px solid rgba(0,180,216,0.3); border-radius:4px; padding:3px 9px; cursor:pointer; }
 
-/* BODY — fills between header and footer */
+/* BODY — between header and footer */
 .app-body {
-  flex:1;
+  position:fixed;
+  top:var(--h-header);
+  bottom:var(--h-footer);
+  left:0; right:0;
   display:grid;
   grid-template-columns:1fr 272px;
   overflow:hidden;
-  /* leave 56px at bottom for the fixed footer */
-  margin-bottom:56px;
 }
 
-/* LEFT panel — timer content only, no buttons */
+/* LEFT: timer panel */
 .timer-panel {
-  display:flex;
-  flex-direction:column;
+  display:flex; flex-direction:column;
   padding:10px 20px 8px 22px;
   overflow:hidden;
+  height:100%;
 }
 
 .block-meta { display:flex; align-items:center; gap:8px; flex-shrink:0; margin-bottom:4px; }
@@ -113,78 +91,46 @@ header {
 .type-pill.visit   { background:rgba(255,190,11,0.15); color:var(--amber); }
 .type-pill.social  { background:rgba(29,158,117,0.18); color:#4AC8A0; }
 
-.slot-name {
-  font-size:22px; font-weight:500; line-height:1.2; color:#fff;
-  flex-shrink:0; margin-bottom:2px;
-  display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;
-}
-.slot-speaker {
-  font-size:13px; font-weight:300; font-style:italic;
-  color:var(--orange); flex-shrink:0; min-height:17px; margin-bottom:4px;
-}
-
-/* THE CLOCK — takes all remaining space in the panel */
-.clock-area {
-  flex:1;
-  min-height:0;
-  display:flex;
-  flex-direction:column;
-  justify-content:center;
-  overflow:hidden;
-}
+.slot-name { font-size:22px; font-weight:500; line-height:1.2; color:#fff; flex-shrink:0; margin-bottom:2px; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+.slot-speaker { font-size:13px; font-weight:300; font-style:italic; color:var(--orange); flex-shrink:0; min-height:17px; margin-bottom:6px; }
 
 /*
-  Timer font sized with JS to fill the available area.
-  Start with a large value; JS will shrink if needed.
+  Timer: fixed font size calculated for iPad landscape.
+  iPad landscape viewport height = 768px (Safari address bar ~50px → usable ~718px)
+  header 44 + footer 80 = 124px used → body = ~594px
+  top padding 10 + block-meta ~20 + slot-name ~54 + speaker ~23 + progress ~15 + bottom ~8 = ~130px overhead
+  available for clock ≈ 594 - 130 = ~464px
+  Bebas Neue at font-size X has line-height ~0.9*X
+  So X = 464 / 0.9 ≈ 515px — cap at 420px to be safe and leave breathing room
 */
 #timer-display {
   font-family:'Bebas Neue',sans-serif;
-  font-size:220px;   /* JS will override this */
+  font-size:540px;
   line-height:0.9;
   letter-spacing:2px;
   color:#fff;
   transition:color 0.5s;
   white-space:nowrap;
-  flex-shrink:0;
+  /* scale DOWN to fit width if needed, never scale up */
+  display:block;
+  transform-origin:left center;
 }
 #timer-display.warn     { color:var(--amber); }
 #timer-display.danger   { color:#FF8080; }
 #timer-display.overtime { color:#FF6060; }
 
-.time-sublabel {
-  font-size:9px; letter-spacing:3px;
-  color:rgba(255,255,255,0.16);
-  text-transform:uppercase; margin-top:3px; flex-shrink:0;
-}
+.time-sublabel { font-size:9px; letter-spacing:3px; color:rgba(255,255,255,0.16); text-transform:uppercase; margin-top:2px; flex-shrink:0; }
 
-.progress-wrap {
-  flex-shrink:0;
-  background:rgba(255,255,255,0.08);
-  border-radius:3px; height:3px;
-  margin:6px 0 4px;
-}
-#progress-bar {
-  height:100%; border-radius:3px;
-  background:var(--sky);
-  transition:width 1s linear, background 0.5s;
-}
+.progress-wrap { flex-shrink:0; background:rgba(255,255,255,0.08); border-radius:3px; height:8px; margin:6px 0 3px; }
+#progress-bar { height:100%; border-radius:3px; background:var(--sky); transition:width 1s linear, background 0.5s; }
 #progress-bar.warn     { background:var(--amber); }
 #progress-bar.danger   { background:#FF8080; }
 #progress-bar.overtime { background:#FF6060; width:100%!important; }
 
-#overtime-label {
-  display:none; flex-shrink:0;
-  font-size:11px; font-weight:500; letter-spacing:1px; color:#FF9090;
-}
+#overtime-label { display:none; flex-shrink:0; font-size:11px; font-weight:500; letter-spacing:1px; color:#FF9090; }
 
-/* AGENDA */
-.agenda-panel {
-  background:rgba(0,0,0,0.25);
-  border-left:1px solid var(--dim);
-  overflow-y:auto;
-  -webkit-overflow-scrolling:touch;
-  padding:10px 0 12px;
-}
+/* RIGHT: agenda */
+.agenda-panel { background:rgba(0,0,0,0.25); border-left:1px solid var(--dim); overflow-y:auto; -webkit-overflow-scrolling:touch; padding:10px 0 12px; }
 .agenda-panel::-webkit-scrollbar { width:3px; }
 .agenda-panel::-webkit-scrollbar-thumb { background:rgba(255,255,255,0.1); border-radius:2px; }
 .agenda-hd { font-size:9px; font-weight:600; letter-spacing:2px; text-transform:uppercase; color:var(--muted); padding:0 13px 8px; }
@@ -203,29 +149,21 @@ header {
 .ag-dur { font-size:9px; color:var(--dim); padding-top:2px; white-space:nowrap; }
 .ag-check { font-size:10px; color:var(--green); flex-shrink:0; padding-top:2px; }
 
-/* ── FIXED FOOTER CONTROLS — always visible at the bottom ── */
+/* FIXED FOOTER */
 #controls-bar {
-  position:fixed;
-  bottom:0; left:0; right:0;
-  height:56px;
-  background:rgba(2,2,60,0.97);
+  position:fixed; bottom:0; left:0; right:0;
+  height:var(--h-footer);
+  background:rgba(2,2,60,0.98);
   border-top:1px solid var(--dim);
-  display:none;
-  align-items:center;
-  padding:0 16px;
-  gap:8px;
-  z-index:5;
+  display:none; align-items:center;
+  padding:0 16px; gap:10px;
+  z-index:4;
 }
 #controls-bar.visible { display:flex; }
 
-.btn {
-  font-family:'DM Sans',sans-serif; font-size:15px; font-weight:500;
-  border:none; border-radius:8px; padding:10px 20px;
-  cursor:pointer; white-space:nowrap; -webkit-user-select:none;
-  transition:opacity 0.15s, transform 0.1s;
-}
+.btn { font-family:'DM Sans',sans-serif; font-size:16px; font-weight:500; border:none; border-radius:9px; padding:14px 24px; cursor:pointer; white-space:nowrap; -webkit-user-select:none; transition:opacity 0.15s, transform 0.1s; }
 .btn:active { transform:scale(0.96); }
-.btn-play { background:var(--sky); color:var(--navy); font-weight:700; min-width:120px; text-align:center; }
+.btn-play { background:var(--sky); color:var(--navy); font-weight:700; min-width:130px; text-align:center; }
 .btn-play:hover { opacity:0.87; }
 .btn-nav { background:rgba(255,255,255,0.1); color:#fff; border:1px solid rgba(255,255,255,0.2); }
 .btn-nav:hover { background:rgba(255,255,255,0.18); }
@@ -273,7 +211,6 @@ header {
   </header>
 
   <div class="app-body">
-    <!-- LEFT: timer -->
     <div class="timer-panel" id="timer-panel">
       <div class="block-meta">
         <span class="block-index" id="block-index">BLOCK 1 / 1</span>
@@ -281,15 +218,12 @@ header {
       </div>
       <div class="slot-name" id="slot-name">—</div>
       <div class="slot-speaker" id="slot-speaker"></div>
-      <div class="clock-area" id="clock-area">
-        <div id="timer-display">00:00</div>
-        <div class="time-sublabel">min &nbsp;&nbsp; sec</div>
-      </div>
+      <div id="timer-display">00:00</div>
+      <div class="time-sublabel">min &nbsp;&nbsp; sec</div>
       <div class="progress-wrap"><div id="progress-bar" style="width:100%"></div></div>
       <div id="overtime-label">OVERTIME</div>
     </div>
 
-    <!-- RIGHT: agenda -->
     <div class="agenda-panel">
       <div class="agenda-hd">Full Programme</div>
       <div id="agenda"></div>
@@ -297,7 +231,7 @@ header {
   </div>
 </div>
 
-<!-- FIXED FOOTER BUTTONS -->
+<!-- FIXED FOOTER -->
 <div id="controls-bar">
   <button class="btn btn-nav" onclick="prevSlot()">Previous</button>
   <button class="btn btn-play" id="btn-play" onclick="togglePlay()">Start</button>
@@ -337,7 +271,7 @@ const days = [
       {session:"Arrival",       type:"break",   name:"Registration & walk-in coffee",                 speaker:"",                                          time:"09:30–10:00",dur:30},
       {session:"Opening",       type:"plenary", name:"Welcome and introduction to meeting programme",  speaker:"Dorinde Kleinegris / Xavier Ponte — NORCE", time:"10:00–10:15",dur:15},
       {session:null,            type:"talk",    name:"Summary of Year 3",                              speaker:"Dorinde Kleinegris — NORCE",                time:"10:15–10:30",dur:15},
-      {session:"Work Packages", type:"talk",    name:"WP1 — Progress, main results and deviations",   speaker:"Patrycia Antosz / Vanja Falck — NORCE",     time:"10:30–11:30",dur:60},
+      {session:"Work Packages", type:"talk",    name:"WP1 — Progress, main results and deviations",   speaker:"Vanja Falck — NORCE",                       time:"10:30–11:30",dur:60},
       {session:"Break",         type:"break",   name:"Coffee break",                                   speaker:"",                                          time:"11:30–12:00",dur:30},
       {session:null,            type:"talk",    name:"WP2 — Progress, main results and deviations",   speaker:"Rui Pereira — A4F",                         time:"12:00–13:00",dur:60},
       {session:"Lunch",         type:"break",   name:"Lunch break",                                    speaker:"",                                          time:"13:00–14:00",dur:60},
@@ -345,23 +279,23 @@ const days = [
       {session:"Break",         type:"break",   name:"Coffee break",                                   speaker:"",                                          time:"15:00–15:30",dur:30},
       {session:"Session 2",     type:"talk",    name:"WP4 — Progress, main results and deviations",   speaker:"Derek Latil — ALGEMY",                      time:"15:30–16:30",dur:60},
       {session:null,            type:"plenary", name:"Advisory Board feedback",                        speaker:"AB",                                        time:"16:30–17:00",dur:30},
-      {session:"Evening",       type:"social",  name:"Social dinner at 'Capa na Baixa' Restaurant",   speaker:"",                                          time:"19:30",       dur:90},
+      {session:"Evening",       type:"social",  name:"Social dinner (venue tbc)",                      speaker:"",                                          time:"19:30",       dur:90},
     ]
   },
   {
     title:"<strong>INNOAQUA Meeting — Day 2</strong>",
     date:"28 May 2026",
     slots:[
-      {session:"Session 1",                           type:"talk",    name:"WP6 — Progress, main results, deviations & publication discussion", speaker:"Kristina Kolarova — PEDAL / Laura Larriviere — ECOIM", time:"09:00–10:00",dur:60},
-      {session:null,                                  type:"talk",    name:"WP5 — Progress, main results and deviations",                       speaker:"Carlos León — SUSTAINN",                               time:"10:00–10:30",dur:30},
-      {session:"Break",                               type:"break",   name:"Coffee break",                                                       speaker:"",                                                     time:"10:30–11:00",dur:30},
-      {session:"Sustainability, Safety & Regulation", type:"talk",    name:"WP5 — Sustainability: circularity KPIs & data collection",          speaker:"Carlos León — SUSTAINN",                               time:"11:00–11:30",dur:30},
-      {session:null,                                  type:"talk",    name:"WP5 — Mitigation plan for regulatory risks",                        speaker:"Carlos León — SUSTAINN",                               time:"11:30–12:00",dur:30},
-      {session:"Lunch",                               type:"break",   name:"Lunch break",                                                        speaker:"",                                                     time:"12:00–13:00",dur:60},
-      {session:"Social Perspectives",                 type:"talk",    name:"WP1 — Social perspectives breakout",                                speaker:"Patrycia Antosz / Vanja Falck — NORCE",                time:"13:00–14:00",dur:60},
+      {session:"Session 1",                           type:"talk",    name:"WP6 — Progress, main results, deviations & publication discussion", speaker:"Kristina Duchoňová — PEDAL / Laura Larriviere — ECOIM",                                         time:"09:00–10:00",dur:60},
+      {session:null,                                  type:"talk",    name:"WP5 — Progress, main results and deviations",                       speaker:"Carlos León — SUSTAINN",                                                                       time:"10:00–10:30",dur:30},
+      {session:"Break",                               type:"break",   name:"Coffee break",                                                       speaker:"",                                                                                             time:"10:30–11:00",dur:30},
+      {session:"Sustainability, Safety & Regulation", type:"talk",    name:"WP5 — Sustainability: circularity assessment exercise",          speaker:"Carlos León — SUSTAINN",                                                                       time:"11:00–11:30",dur:30},
+      {session:null,                                  type:"talk",    name:"WP5 — Mitigation plan for regulatory risks",                        speaker:"Carlos León — SUSTAINN",                                                                       time:"11:30–12:00",dur:30},
+      {session:"Lunch",                               type:"break",   name:"Lunch break",                                                        speaker:"",                                                                                             time:"12:00–13:00",dur:60},
+      {session:"Social Perspectives",                 type:"talk",    name:"WP1 — Agent-based modelling session",                                speaker:"Patrycia Antosz / Vanja Falck — NORCE",                                                        time:"13:00–14:00",dur:60},
       {session:"Food Ingredients",                    type:"talk",    name:"Seafood prototypes presentation",                                   speaker:"Derek Latil — ALGEMY / Sandra Balsells — LEITAT / Irina Chiriac — LEITAT / Laura Oleaga — PESCANOVA", time:"14:00–15:00",dur:60},
-      {session:"Break",                               type:"break",   name:"Coffee break",                                                       speaker:"",                                                     time:"15:00–15:30",dur:30},
-      {session:"Steering Committee",                  type:"plenary", name:"Project Steering Committee Meeting",                                 speaker:"Dorinde Kleinegris / Xavier Ponte — NORCE",            time:"15:30–16:00",dur:30},
+      {session:"Break",                               type:"break",   name:"Coffee break",                                                       speaker:"",                                                                                             time:"15:00–15:30",dur:30},
+      {session:"Steering Committee",                  type:"plenary", name:"Project Steering Committee Meeting",                                 speaker:"Dorinde Kleinegris / Xavier Ponte — NORCE",                                                    time:"15:30–17:00",dur:90},
     ]
   }
 ];
@@ -369,21 +303,19 @@ const days = [
 const typeLabels={talk:"Talk",plenary:"Plenary",break:"Break",visit:"Field visit",social:"Social"};
 let slots=[],current=0,totalSec=0,remaining=0,overtime=0,isOvertime=false,running=false,iv=null;
 
-/* Fit timer font to the clock-area div */
-function fitTimer() {
-  const area = document.getElementById('clock-area');
-  const td   = document.getElementById('timer-display');
-  if (!area || !td) return;
-  const maxW = area.clientWidth  * 0.98;
-  const maxH = area.clientHeight * 0.75; /* leave room for sublabel */
-  let size = 20;
-  td.style.fontSize = size + 'px';
-  while (size < 400) {
-    td.style.fontSize = (size + 2) + 'px';
-    if (td.scrollWidth > maxW || td.scrollHeight > maxH) break;
-    size += 2;
+/* Scale timer to fill the left panel width */
+function scaleTimer() {
+  const td    = document.getElementById('timer-display');
+  const panel = document.getElementById('timer-panel');
+  if (!td || !panel) return;
+  const available = panel.clientWidth - 44; /* 44 = left+right padding */
+  td.style.transform = 'none';
+  const natural = td.scrollWidth;
+  if (natural > 0 && available > 0) {
+    const scale = Math.min(available / natural, 1.6); /* allow up to 60% upscale */
+    td.style.transform = 'scaleX(' + scale + ')';
+    td.style.transformOrigin = 'left center';
   }
-  td.style.fontSize = size + 'px';
 }
 
 function selectDay(d) {
@@ -394,96 +326,78 @@ function selectDay(d) {
   document.getElementById('timer-app').classList.add('visible');
   document.getElementById('controls-bar').classList.add('visible');
   loadSlot(0); updateDisplay();
-  setTimeout(fitTimer, 80);
+  requestAnimationFrame(() => requestAnimationFrame(scaleTimer));
 }
 function goToPicker() {
-  clearInterval(iv); running = false;
+  clearInterval(iv); running=false;
   document.getElementById('timer-app').classList.remove('visible');
   document.getElementById('controls-bar').classList.remove('visible');
-  document.getElementById('day-picker').style.display = 'flex';
+  document.getElementById('day-picker').style.display='flex';
 }
 
-function fmt(s) {
-  const a = Math.abs(s);
-  return String(Math.floor(a/60)).padStart(2,'0') + ':' + String(a%60).padStart(2,'0');
-}
+function fmt(s) { const a=Math.abs(s); return String(Math.floor(a/60)).padStart(2,'0')+':'+String(a%60).padStart(2,'0'); }
 
 function updateDisplay() {
-  const sl = slots[current];
-  document.getElementById('block-index').textContent = 'BLOCK '+(current+1)+' / '+slots.length;
-  document.getElementById('slot-name').textContent   = sl.name;
-  document.getElementById('slot-speaker').textContent = sl.speaker;
-  const pill = document.getElementById('type-pill');
-  pill.className   = 'type-pill ' + sl.type;
-  pill.textContent = typeLabels[sl.type] || sl.type;
-
-  const td  = document.getElementById('timer-display');
-  const pb  = document.getElementById('progress-bar');
-  const otl = document.getElementById('overtime-label');
-
-  if (isOvertime) {
-    td.textContent  = '−' + fmt(overtime);
-    td.className    = 'overtime';
-    pb.className    = 'overtime';
-    pb.style.width  = '100%';
-    otl.style.display = 'block';
+  const sl=slots[current];
+  document.getElementById('block-index').textContent='BLOCK '+(current+1)+' / '+slots.length;
+  document.getElementById('slot-name').textContent=sl.name;
+  document.getElementById('slot-speaker').textContent=sl.speaker;
+  const pill=document.getElementById('type-pill');
+  pill.className='type-pill '+sl.type; pill.textContent=typeLabels[sl.type]||sl.type;
+  const td=document.getElementById('timer-display');
+  const pb=document.getElementById('progress-bar');
+  const otl=document.getElementById('overtime-label');
+  if(isOvertime){
+    td.textContent='−'+fmt(overtime); td.className='overtime';
+    pb.className='overtime'; pb.style.width='100%'; otl.style.display='block';
   } else {
-    const pct = remaining / totalSec;
-    const cls = pct <= 0.2 ? 'danger' : pct <= 0.4 ? 'warn' : '';
-    td.textContent = fmt(remaining);
-    td.className   = cls;
-    pb.className   = cls;
-    pb.style.width = Math.max(0, pct * 100) + '%';
-    otl.style.display = 'none';
+    const pct=remaining/totalSec;
+    const cls=pct<=0.2?'danger':pct<=0.4?'warn':'';
+    td.textContent=fmt(remaining); td.className=cls;
+    pb.className=cls; pb.style.width=Math.max(0,pct*100)+'%';
+    otl.style.display='none';
   }
   renderAgenda();
 }
 
 function renderAgenda() {
-  const ag = document.getElementById('agenda');
-  ag.innerHTML = '';
-  slots.forEach((sl, i) => {
-    if (sl.session !== null) {
-      const d = document.createElement('div');
-      d.className = 'sess-label'; d.textContent = sl.session; ag.appendChild(d);
-    }
-    const row = document.createElement('div');
-    let cls = 'ag-item';
-    if (sl.type==='break'||sl.type==='visit'||sl.type==='social') cls += ' is-break';
-    if (i===current) cls += ' active'; else if (i<current) cls += ' done';
-    row.className = cls; row.onclick = () => jumpTo(i);
-    if (i < current) { const c=document.createElement('span'); c.className='ag-check'; c.textContent='✓'; row.appendChild(c); }
-    const tm = document.createElement('span'); tm.className='ag-time'; tm.textContent=sl.time;
-    const info = document.createElement('div'); info.className='ag-info';
-    const nm = document.createElement('div'); nm.className='ag-name'; nm.textContent=sl.name; info.appendChild(nm);
-    if (sl.speaker) { const sp=document.createElement('div'); sp.className='ag-spk'; sp.textContent=sl.speaker; info.appendChild(sp); }
-    const dur = document.createElement('span'); dur.className='ag-dur'; dur.textContent=sl.dur+'m';
-    row.appendChild(tm); row.appendChild(info); row.appendChild(dur);
-    ag.appendChild(row);
+  const ag=document.getElementById('agenda'); ag.innerHTML='';
+  slots.forEach((sl,i)=>{
+    if(sl.session!==null){const d=document.createElement('div');d.className='sess-label';d.textContent=sl.session;ag.appendChild(d);}
+    const row=document.createElement('div');
+    let cls='ag-item';
+    if(sl.type==='break'||sl.type==='visit'||sl.type==='social') cls+=' is-break';
+    if(i===current) cls+=' active'; else if(i<current) cls+=' done';
+    row.className=cls; row.onclick=()=>jumpTo(i);
+    if(i<current){const c=document.createElement('span');c.className='ag-check';c.textContent='✓';row.appendChild(c);}
+    const tm=document.createElement('span');tm.className='ag-time';tm.textContent=sl.time;
+    const info=document.createElement('div');info.className='ag-info';
+    const nm=document.createElement('div');nm.className='ag-name';nm.textContent=sl.name;info.appendChild(nm);
+    if(sl.speaker){const sp=document.createElement('div');sp.className='ag-spk';sp.textContent=sl.speaker;info.appendChild(sp);}
+    const dur=document.createElement('span');dur.className='ag-dur';dur.textContent=sl.dur+'m';
+    row.appendChild(tm);row.appendChild(info);row.appendChild(dur);ag.appendChild(row);
   });
-  const active = ag.querySelector('.ag-item.active');
-  if (active) active.scrollIntoView({block:'nearest', behavior:'smooth'});
+  const active=ag.querySelector('.ag-item.active');
+  if(active) active.scrollIntoView({block:'nearest',behavior:'smooth'});
 }
 
-function loadSlot(i) {
-  current=i; totalSec=slots[i].dur*60; remaining=totalSec; overtime=0; isOvertime=false;
-}
-function togglePlay() {
-  if (running) { clearInterval(iv); running=false; document.getElementById('btn-play').textContent='Continue'; }
-  else {
-    running=true; document.getElementById('btn-play').textContent='Pause';
-    iv = setInterval(() => {
-      if (isOvertime) { overtime++; } else { remaining--; if (remaining<=0) { remaining=0; isOvertime=true; } }
+function loadSlot(i){current=i;totalSec=slots[i].dur*60;remaining=totalSec;overtime=0;isOvertime=false;}
+function togglePlay(){
+  if(running){clearInterval(iv);running=false;document.getElementById('btn-play').textContent='Continue';}
+  else{
+    running=true;document.getElementById('btn-play').textContent='Pause';
+    iv=setInterval(()=>{
+      if(isOvertime){overtime++;}else{remaining--;if(remaining<=0){remaining=0;isOvertime=true;}}
       updateDisplay();
-    }, 1000);
+    },1000);
   }
 }
-function jumpTo(i)     { clearInterval(iv); running=false; document.getElementById('btn-play').textContent='Start'; loadSlot(i); updateDisplay(); fitTimer(); }
-function nextSlot()    { clearInterval(iv); running=false; document.getElementById('btn-play').textContent='Start'; if(current<slots.length-1){loadSlot(current+1);updateDisplay();} }
-function prevSlot()    { if(current>0){clearInterval(iv);running=false;document.getElementById('btn-play').textContent='Start';loadSlot(current-1);updateDisplay();} }
-function resetCurrent(){ clearInterval(iv); running=false; document.getElementById('btn-play').textContent='Start'; loadSlot(current); updateDisplay(); }
+function jumpTo(i){clearInterval(iv);running=false;document.getElementById('btn-play').textContent='Start';loadSlot(i);updateDisplay();}
+function nextSlot(){clearInterval(iv);running=false;document.getElementById('btn-play').textContent='Start';if(current<slots.length-1){loadSlot(current+1);updateDisplay();}}
+function prevSlot(){if(current>0){clearInterval(iv);running=false;document.getElementById('btn-play').textContent='Start';loadSlot(current-1);updateDisplay();}}
+function resetCurrent(){clearInterval(iv);running=false;document.getElementById('btn-play').textContent='Start';loadSlot(current);updateDisplay();}
 
-window.addEventListener('resize', fitTimer);
+window.addEventListener('resize', scaleTimer);
 </script>
 </body>
 </html>
