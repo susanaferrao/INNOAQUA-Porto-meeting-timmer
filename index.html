@@ -117,7 +117,11 @@ header {
 }
 #timer-display.warn     { color:var(--amber); }
 #timer-display.danger   { color:#FF8080; }
-#timer-display.overtime { color:#FF6060; }
+#timer-display.overtime { color:#FF6060; animation: pulse-overtime 2s ease-in-out infinite; }
+@keyframes pulse-overtime {
+  0%,100% { opacity:1; }
+  50%      { opacity:0.45; }
+}
 
 .time-sublabel { font-size:9px; letter-spacing:3px; color:rgba(255,255,255,0.16); text-transform:uppercase; margin-top:2px; flex-shrink:0; }
 
@@ -388,7 +392,7 @@ function updateDisplay() {
   const pb=document.getElementById('progress-bar');
   const otl=document.getElementById('overtime-label');
   if(isOvertime){
-    td.textContent='−'+fmt(overtime); td.className='overtime';
+    td.textContent=fmt(overtime); td.className='overtime';
     pb.className='overtime'; pb.style.width='100%'; otl.style.display='block';
   } else {
     const pct=remaining/totalSec;
