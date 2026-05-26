@@ -121,11 +121,48 @@ header {
 
 .time-sublabel { font-size:9px; letter-spacing:3px; color:rgba(255,255,255,0.16); text-transform:uppercase; margin-top:2px; flex-shrink:0; }
 
-.progress-wrap { flex-shrink:0; background:rgba(255,255,255,0.08); border-radius:3px; height:8px; margin:6px 0 3px; }
-#progress-bar { height:100%; border-radius:3px; background:var(--sky); transition:width 1s linear, background 0.5s; }
+/* ── SCRUBBER ── */
+.progress-wrap {
+  flex-shrink:0;
+  position:relative;
+  height:28px;           /* tall hit area for touch */
+  margin:4px 0 2px;
+  display:flex;
+  align-items:center;
+  cursor:pointer;
+}
+.progress-track {
+  position:absolute; left:0; right:0;
+  height:8px;
+  background:rgba(255,255,255,0.08);
+  border-radius:4px;
+  overflow:hidden;
+}
+#progress-bar {
+  height:100%;
+  border-radius:4px;
+  background:var(--sky);
+  transition:width 0.25s linear, background 0.5s;
+  pointer-events:none;
+}
 #progress-bar.warn     { background:var(--amber); }
 #progress-bar.danger   { background:#FF8080; }
 #progress-bar.overtime { background:#FF6060; width:100%!important; }
+#scrubber-thumb {
+  position:absolute;
+  width:20px; height:20px;
+  border-radius:50%;
+  background:var(--white);
+  box-shadow:0 0 0 3px rgba(0,180,216,0.5);
+  transform:translateX(-50%);
+  top:50%; margin-top:-10px;
+  transition:left 0.25s linear, box-shadow 0.2s;
+  pointer-events:none;
+}
+#scrubber-thumb.warn   { box-shadow:0 0 0 3px rgba(255,190,11,0.6); }
+#scrubber-thumb.danger { box-shadow:0 0 0 3px rgba(255,128,128,0.6); }
+#scrubber-thumb.overtime { background:#FF6060; box-shadow:0 0 0 3px rgba(255,96,96,0.5); }
+.progress-wrap:active #scrubber-thumb { box-shadow:0 0 0 6px rgba(0,180,216,0.3); }
 
 #overtime-label { display:none; flex-shrink:0; font-size:11px; font-weight:500; letter-spacing:1px; color:#FF9090; }
 
@@ -220,7 +257,10 @@ header {
       <div class="slot-speaker" id="slot-speaker"></div>
       <div id="timer-display">00:00</div>
       <div class="time-sublabel">min &nbsp;&nbsp; sec</div>
-      <div class="progress-wrap"><div id="progress-bar" style="width:100%"></div></div>
+      <div class="progress-wrap" id="progress-wrap">
+        <div class="progress-track"><div id="progress-bar" style="width:100%"></div></div>
+        <div id="scrubber-thumb" style="left:100%"></div>
+      </div>
       <div id="overtime-label">OVERTIME</div>
     </div>
 
@@ -357,6 +397,15 @@ function updateDisplay() {
     pb.className=cls; pb.style.width=Math.max(0,pct*100)+'%';
     otl.style.display='none';
   }
+  /* update thumb position */
+  const wrap = document.getElementById('progress-wrap');
+  const thumb = document.getElementById('scrubber-thumb');
+  if (wrap && thumb) {
+    const pct = isOvertime ? 1 : Math.max(0, remaining / totalSec);
+    const leftPx = pct * wrap.clientWidth;
+    thumb.style.left = leftPx + 'px';
+    thumb.className = isOvertime ? 'overtime' : (pct<=0.2?'danger':pct<=0.4?'warn':'');
+  }
   renderAgenda();
 }
 
@@ -396,6 +445,60 @@ function jumpTo(i){clearInterval(iv);running=false;document.getElementById('btn-
 function nextSlot(){clearInterval(iv);running=false;document.getElementById('btn-play').textContent='Start';if(current<slots.length-1){loadSlot(current+1);updateDisplay();}}
 function prevSlot(){if(current>0){clearInterval(iv);running=false;document.getElementById('btn-play').textContent='Start';loadSlot(current-1);updateDisplay();}}
 function resetCurrent(){clearInterval(iv);running=false;document.getElementById('btn-play').textContent='Start';loadSlot(current);updateDisplay();}
+
+
+/* ── SCRUBBER INTERACTION ── */
+(function(){
+  const wrap  = document.getElementById('progress-wrap');
+  let dragging = false;
+  let wasRunning = false;
+
+  function pctFromEvent(e) {
+    const rect = wrap.getBoundingClientRect();
+    const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+    return Math.max(0, Math.min(1, (clientX - rect.left) / rect.width));
+  }
+
+  function applyPct(pct) {
+    isOvertime = false;
+    remaining  = Math.round(pct * totalSec);
+    updateDisplay();
+  }
+
+  function startDrag(e) {
+    if (!slots.length) return;
+    dragging   = true;
+    wasRunning = running;
+    if (running) { clearInterval(iv); running = false; }
+    /* disable transition while dragging for instant feedback */
+    document.getElementById('progress-bar').style.transition = 'none';
+    document.getElementById('scrubber-thumb').style.transition = 'none';
+    applyPct(pctFromEvent(e));
+    e.preventDefault();
+  }
+  function onDrag(e) {
+    if (!dragging) return;
+    applyPct(pctFromEvent(e));
+    e.preventDefault();
+  }
+  function endDrag(e) {
+    if (!dragging) return;
+    dragging = false;
+    /* restore transitions */
+    document.getElementById('progress-bar').style.transition = '';
+    document.getElementById('scrubber-thumb').style.transition = '';
+    if (wasRunning) togglePlay();
+  }
+
+  /* mouse */
+  wrap.addEventListener('mousedown',  startDrag);
+  window.addEventListener('mousemove', onDrag);
+  window.addEventListener('mouseup',   endDrag);
+  /* touch (iPad) */
+  wrap.addEventListener('touchstart', startDrag, {passive:false});
+  window.addEventListener('touchmove', onDrag,   {passive:false});
+  window.addEventListener('touchend',  endDrag);
+})();
 
 window.addEventListener('resize', scaleTimer);
 </script>
